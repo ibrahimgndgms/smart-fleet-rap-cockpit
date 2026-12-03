@@ -1,0 +1,12 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZFLEET_ITEM_06"
+    ],
+    "ASSOCIATED": [
+      "ZI_FLEET_PART_VH_06",
+      "ZR_FLEET_MNT_06",
+      "ZR_FLEET_VEH_06"
+    ]
+  }
+}
