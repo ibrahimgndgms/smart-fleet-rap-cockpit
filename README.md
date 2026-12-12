@@ -50,16 +50,16 @@ An end-to-end **Smart Fleet & Maintenance Logistics** application built on **SAP
 ## Application Preview / Ekran Görüntüleri
 
 ### 1. List Report (Criticality & Filters)
-![List Report Overview]images/01_list_report_overview.png)
+![List Report Overview](images/01_list_report_overview.png)
 
 ### 2. Vehicle Object Page & Maintenance Orders (Level 1 → Level 2)
-![Vehicle Object Page]images/02_object_page_3level.png)
+![Vehicle Object Page](images/02_object_page_3level.png)
 
 ### 3. Maintenance Order & Spare Parts Items (Level 2 → Level 3)
-![Order & Spare Parts]images/02_object_page_3level_2.png)
+![Order & Spare Parts](images/02_object_page_3level_2.png)
 
 ### 4. Parameterized Pop-up Action (`CompleteOrder`)
-![Complete Order Pop-up]images/03_popup_action_validation.png)
+![Complete Order Pop-up](images/03_popup_action_validation.png)
 
 ### 5. Business Rule Validation (`ZMC_FLEET_06` Mileage Check)
-![Mileage Validation]images/03_popup_action_validation_2.png)
+![Mileage Validation](images/03_popup_action_validation_2.png)
