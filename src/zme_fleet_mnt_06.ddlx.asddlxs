@@ -1,0 +1,83 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Bakım İş Emri',
+    typeNamePlural: 'Bakım İş Emirleri',
+    title: { type: #STANDARD, value: 'OrderId' },
+    description: { type: #STANDARD, value: 'MaintType' }
+  }
+}
+annotate entity ZC_FLEET_MNT_06 with
+{
+  @UI.facet: [
+    { id: 'OrderGeneral',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'İş Emri Detayları',
+      position: 10 },
+    { id: 'ItemsFacet',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Yedek Parça Kalemleri',
+      position: 20,
+      targetElement: '_Items' }
+  ]
+
+  @UI.hidden: true
+  VehicleId;
+
+  @UI: {
+    lineItem: [
+      { position: 10, label: 'İş Emri No' },
+      { type: #FOR_ACTION, dataAction: 'completeOrder', label: 'İş Emrini Tamamla' }
+    ],
+    identification: [
+      { position: 10, label: 'İş Emri No' },
+      { type: #FOR_ACTION, dataAction: 'completeOrder', label: 'İş Emrini Tamamla' }
+    ]
+  }
+  OrderId;
+
+  @UI: {
+    lineItem: [{ position: 20, label: 'Bakım Türü' }],
+    identification: [{ position: 20, label: 'Bakım Türü' }]
+  }
+  MaintType;
+
+  @UI: {
+    lineItem: [{ position: 30, label: 'Durum' }],
+    identification: [{ position: 30, label: 'Durum' }]
+  }
+  OrderStatus;
+
+  @UI: {
+    lineItem: [{ position: 40, label: 'Planlanan Tarih' }],
+    identification: [{ position: 40, label: 'Planlanan Tarih' }]
+  }
+  PlannedDate;
+
+  @UI: {
+    lineItem: [{ position: 50, label: 'Tamamlanma Tarihi' }],
+    identification: [{ position: 50, label: 'Tamamlanma Tarihi' }]
+  }
+  CompletionDate;
+
+  @UI: {
+    lineItem: [{ position: 60, label: 'Toplam Maliyet' }],
+    identification: [{ position: 60, label: 'Toplam Maliyet' }]
+  }
+  TotalCost;
+
+  @UI: {
+    identification: [{ position: 70, label: 'Para Birimi' }]
+  }
+  CurrencyCode;
+
+  @UI: {
+    identification: [{ position: 80, label: 'Kapanış Notu' }]
+  }
+  ClosingNote;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

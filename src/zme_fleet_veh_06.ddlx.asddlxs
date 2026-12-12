@@ -1,0 +1,107 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Araç',
+    typeNamePlural: 'Araçlar',
+    title: { type: #STANDARD, value: 'PlateNumber' },
+    description: { type: #STANDARD, value: 'VehicleId' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'VehicleId', direction: #ASC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZC_FLEET_VEH_06 with
+{
+  @UI.facet: [
+    { id: 'VehicleGeneral',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Araç Bilgileri',
+      position: 10 },
+    { id: 'OrdersFacet',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Bakım İş Emirleri',
+      position: 20,
+      targetElement: '_Orders' }
+  ]
+
+  @UI: {
+    lineItem: [
+      { position: 10, label: 'Araç No' },
+      { type: #FOR_ACTION, dataAction: 'CopyVehicle', label: 'Aracı Kopyala' },
+      { type: #FOR_ACTION, dataAction: 'setOutOfService', label: 'Hizmet Dışı Yap' }
+    ],
+    identification: [
+      { position: 10, label: 'Araç No' },
+      { type: #FOR_ACTION, dataAction: 'CopyVehicle', label: 'Aracı Kopyala' },
+      { type: #FOR_ACTION, dataAction: 'setOutOfService', label: 'Hizmet Dışı Yap' }
+    ],
+    selectionField: [{ position: 10 }]
+  }
+  VehicleId;
+
+  @UI: {
+    lineItem: [{ position: 20, label: 'Plaka' }],
+    identification: [{ position: 20, label: 'Plaka' }],
+    selectionField: [{ position: 20 }]
+  }
+  PlateNumber;
+
+  @UI: {
+    lineItem: [{ position: 30, label: 'Araç Tipi' }],
+    identification: [{ position: 30, label: 'Araç Tipi' }],
+    selectionField: [{ position: 30 }]
+  }
+  VehType;
+
+  @UI: {
+    lineItem: [{ position: 40, label: 'Üretim Tesisi Adı' }],
+    identification: [{ position: 40, label: 'Üretim Tesisi Adı' }],
+    selectionField: [{ position: 40 }]
+  }
+  Plant;
+
+  @UI: {
+    lineItem: [{ position: 50, label: 'Güncel Kilometre' }],
+    identification: [{ position: 50, label: 'Güncel Kilometre' }]
+  }
+  CurrentKm;
+
+  @UI: {
+    lineItem: [{
+      position: 60,
+      label: 'Durum',
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON
+    }],
+    identification: [{
+      position: 60,
+      label: 'Durum',
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON
+    }],
+    selectionField: [{ position: 50 }],
+    textArrangement: #TEXT_ONLY
+  }
+  Status;
+
+  @UI.hidden: true
+  StatusText;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

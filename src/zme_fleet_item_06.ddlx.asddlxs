@@ -1,0 +1,69 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Parça Kalemi',
+    typeNamePlural: 'Parça Kalemleri',
+    title: { type: #STANDARD, value: 'PartCode' },
+    description: { type: #STANDARD, value: 'ItemNo' }
+  }
+}
+annotate entity ZC_FLEET_ITEM_06 with
+{
+  @UI.facet: [
+    { id: 'ItemGeneral',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Parça Detayları',
+      position: 10 }
+  ]
+
+  @UI.hidden: true
+  VehicleId;
+
+  @UI.hidden: true
+  OrderId;
+
+  @UI: {
+    lineItem: [{ position: 10, label: 'Kalem No' }],
+    identification: [{ position: 10, label: 'Kalem No' }]
+  }
+  ItemNo;
+
+  @UI: {
+    lineItem: [{ position: 20, label: 'Parça Kodu' }],
+    identification: [{ position: 20, label: 'Parça Kodu' }]
+  }
+  PartCode;
+
+  @UI: {
+    lineItem: [{ position: 30, label: 'Miktar' }],
+    identification: [{ position: 30, label: 'Miktar' }]
+  }
+  Quantity;
+
+  @UI: {
+    lineItem: [{ position: 40, label: 'Birim' }],
+    identification: [{ position: 40, label: 'Birim' }]
+  }
+  UnitCode;
+
+  @UI: {
+    lineItem: [{ position: 50, label: 'Birim Fiyat' }],
+    identification: [{ position: 50, label: 'Birim Fiyat' }]
+  }
+  UnitPrice;
+
+  @UI: {
+    lineItem: [{ position: 60, label: 'Satır Tutarı' }],
+    identification: [{ position: 60, label: 'Satır Tutarı' }]
+  }
+  LineTotal;
+
+  @UI: {
+    identification: [{ position: 70, label: 'Para Birimi' }]
+  }
+  CurrencyCode;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

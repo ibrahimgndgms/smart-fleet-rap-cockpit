@@ -1,0 +1,149 @@
+managed implementation in class zbp_r_fleet_veh_06 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_FLEET_VEH_06 alias Vehicle
+persistent table zfleet_veh_06
+draft table zfleet_veh_06_d
+lock master total etag LastChangedAt
+authorization master ( instance, global )
+etag master LocalLastChangedAt
+early numbering
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  association _Orders { create ( features : instance ); with draft; }
+
+  field ( readonly ) VehicleId, Status, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) PlateNumber, VehType, Plant;
+
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft action Resume;
+
+
+  factory action ( features:instance ) CopyVehicle [1];
+
+  action ( features : instance ) setOutOfService result [1] $self;
+  determination setVehicleDefaults on modify { create; }
+
+  validation validateMileage on save { create; update; field CurrentKm; }
+
+  side effects
+  {
+    action setOutOfService affects field Status, permissions ( action setOutOfService, create _Orders );
+  }
+
+  draft determine action Prepare
+  {
+    validation validateMileage;
+    validation Orders~validateDuplicateOrder;
+    validation Orders~validateDates;
+    validation Items~validatePartCatalog;
+  }
+
+  mapping for zfleet_veh_06 corresponding
+    {
+      VehicleId          = vehicle_id;
+      CreatedAt          = created_at;
+      CreatedBy          = created_by;
+      CurrentKm          = current_km;
+      LastChangedAt      = last_changed_at;
+      LastChangedBy      = last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      Plant              = plant;
+      PlateNumber        = plate_number;
+      Status             = status;
+      VehType            = vehicle_type;
+    }
+}
+
+define behavior for ZR_FLEET_MNT_06 alias Orders
+persistent table zfleet_mnt_06
+draft table zfleet_mnt_06_d
+lock dependent by _Vehicle
+authorization dependent by _Vehicle
+etag master LocalLastChangedAt
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) VehicleId, OrderId, LocalLastChangedAt, OrderStatus, TotalCost, ClosingNote;
+  association _Vehicle { with draft; }
+  association _Items { create ( features : instance ); with draft; }
+
+
+  action ( features : instance ) completeOrder parameter ZA_CLOSE_ORDER_06 result [1] $self;
+  determination setOrderDefaults on modify { create; }
+  determination setVehicleStatus on modify { create; delete; field OrderStatus; }
+
+  validation validateDuplicateOrder on save { create; update; field MaintType, PlannedDate; }
+  validation validateDates on save { create; update; field PlannedDate, CompletionDate; }
+
+
+
+  side effects
+  {
+    action completeOrder affects field OrderStatus, field ClosingNote, field CompletionDate, entity _Vehicle, permissions ( action completeOrder, update, delete );
+  }
+
+
+  mapping for zfleet_mnt_06 corresponding
+    {
+      ClosingNote        = closing_note;
+      CompletionDate     = completion_date;
+      CurrencyCode       = currency_code;
+      LocalLastChangedAt = local_last_changed_at;
+      MaintType          = maint_type;
+      OrderId            = order_id;
+      OrderStatus        = order_status;
+      PlannedDate        = planned_date;
+      TotalCost          = total_cost;
+      VehicleId          = vehicle_id;
+    }
+}
+
+define behavior for zr_fleet_item_06 alias Items
+persistent table zfleet_item_06
+draft table zfleet_item_06_d
+lock dependent by _Vehicle
+authorization dependent by _Vehicle
+etag master LocalLastChangedAt
+early numbering
+{
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) VehicleId, OrderId, ItemNo, LocalLastChangedAt, LineTotal;
+  association _Vehicle { with draft; }
+  association _Order { with draft; }
+
+
+  determination setPartDefaults on modify { field PartCode; }
+  determination calculateLineTotal on modify { create; delete; field Quantity, UnitPrice; }
+determination calculateOrderTotal on modify { create; delete; field LineTotal; }
+
+
+  validation validatePartCatalog on save { create; update; field PartCode, Quantity; }
+  side effects
+  {
+    field PartCode affects field UnitPrice, field UnitCode, field CurrencyCode, field LineTotal, entity _Order;
+    field Quantity affects field LineTotal, entity _Order;
+    field UnitPrice affects field LineTotal, entity _Order;
+    field LineTotal affects entity _Order;
+  }
+  mapping for zfleet_item_06 corresponding
+    {
+      VehicleId          = vehicle_id;
+      OrderId            = order_id;
+      ItemNo             = item_no;
+      PartCode           = part_code;
+      Quantity           = quantity;
+      UnitCode           = unit_code;
+      UnitPrice          = unit_price;
+      LineTotal          = line_total;
+      CurrencyCode       = currency_code;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}

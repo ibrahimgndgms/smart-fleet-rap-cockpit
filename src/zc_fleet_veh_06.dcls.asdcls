@@ -1,0 +1,11 @@
+@EndUserText.label: 'Plant Projection View Access Control'
+@MappingRole: true
+define role ZC_FLEET_VEH_06 {
+    grant
+        select
+            on
+                ZC_FLEET_VEH_06
+                    where
+                        inheriting conditions from entity ZR_FLEET_VEH_06;
+                        
+}

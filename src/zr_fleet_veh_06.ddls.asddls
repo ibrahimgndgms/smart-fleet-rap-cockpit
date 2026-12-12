@@ -8,7 +8,7 @@ define root view entity ZR_FLEET_VEH_06
 {
   key vehicle_id            as VehicleId,
       plate_number          as PlateNumber,
-      vehicle_type          as VehicleType,
+      vehicle_type          as VehType,
       plant                 as Plant,
       current_km            as CurrentKm,
       status                as Status,
@@ -17,12 +17,22 @@ define root view entity ZR_FLEET_VEH_06
       last_changed_by       as LastChangedBy,
       last_changed_at       as LastChangedAt,
       local_last_changed_at as LocalLastChangedAt,
+
       case status
       when 'AV' then 3
       when 'MT' then 2
       when 'OO' then 1
       else 0
       end                   as StatusCriticality,
+
+
+
+      case status
+      when 'AV' then cast ( 'MUSAIT' as abap.char(10) )
+      when 'MT' then cast ( 'BAKIMDA' as abap.char(10) )
+      when 'OO' then cast ( 'SRVS DISI' as abap.char(10) )
+      else cast ( 'UNKNOWN' as abap.char(10) )
+      end                   as StatusText,
       _Orders,
       _Plant
 }

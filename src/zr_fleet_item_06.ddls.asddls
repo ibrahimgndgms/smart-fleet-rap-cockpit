@@ -2,6 +2,7 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Yedek Parça ve İşçilik Kalemleri CDS'
 @Metadata.ignorePropagatedAnnotations: true
+
 define view entity zr_fleet_item_06 as select from zfleet_item_06
 association to parent ZR_FLEET_MNT_06  as _Order on $projection.VehicleId = _Order.VehicleId 
 and  $projection.OrderId = _Order.OrderId

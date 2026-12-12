@@ -58,6 +58,11 @@
      <MSGNR>008</MSGNR>
      <TEXT>&amp;1 iş emri başarıyla kapatıldı.</TEXT>
     </item>
+    <item>
+     <SPRSL>E</SPRSL>
+     <MSGNR>009</MSGNR>
+     <TEXT>Kilometre değeri sıfırdan büyük olmalıdır.</TEXT>
+    </item>
    </T100_TEXTS>
   </asx:values>
  </asx:abap>

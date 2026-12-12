@@ -1,0 +1,10 @@
+@EndUserText.label: 'Araç Filosu Service Definition'
+define service ZUI_FLEET_VEH_06 {
+  expose ZC_FLEET_VEH_06      as Vehicle;
+  expose ZC_FLEET_MNT_06      as Orders;
+  expose ZC_FLEET_ITEM_06     as Items;
+  expose ZI_FLEET_PLANT_VH_06 as PlantVH;
+  expose ZI_FLEET_PART_VH_06  as PartVH;
+  expose I_CurrencyStdVH      as CurrencyVH;
+  expose I_UnitOfMeasureStdVH as UnitOfMeasureVH;
+}

@@ -1,0 +1,11 @@
+@EndUserText.label: 'Plant Based Vehicle Access Control'
+@MappingRole: true
+define role ZR_FLEET_VEH_06 {
+    grant
+        select
+            on
+                ZR_FLEET_VEH_06
+                    where
+                        ( Plant ) = aspect pfcg_auth(ZAO_FLEET, Z_AF_PLANT,ACTVT = '03' );
+                        
+}
